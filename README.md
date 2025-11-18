@@ -245,6 +245,39 @@ mqtt_broker_address: "your.mqtt.broker.address"
 
 You can use this tool with your own MQTT broker that you've got your own nodes connected to, or with a public broker if you've got permission to do so.
 
+#### Example: TLS-only broker (`mqtt.meshtastic.kz`)
+
+The capture worker now supports TLS out of the box. To connect to the public Kazakhstan broker you shared:
+
+```yaml
+# config.yaml
+mqtt_broker_address: "mqtt.meshtastic.kz"
+mqtt_port: 8883
+mqtt_username: "map"
+mqtt_password: "<map password>"  # request/rotate via mosquitto_passwd
+mqtt_topic_prefix: "msh/EU_433/Kazakhstan"
+mqtt_topic_suffix: "/2/json/#"
+mqtt_tls_enabled: true
+mqtt_tls_ca_path: "/etc/ssl/certs"
+mqtt_client_id: "malla-map"
+```
+
+Or, with environment variables (e.g. for Docker/systemd):
+
+```bash
+export MALLA_MQTT_BROKER_ADDRESS=mqtt.meshtastic.kz
+export MALLA_MQTT_PORT=8883
+export MALLA_MQTT_USERNAME=map
+export MALLA_MQTT_PASSWORD="<map password>"
+export MALLA_MQTT_TOPIC_PREFIX=msh/EU_433/Kazakhstan
+export MALLA_MQTT_TOPIC_SUFFIX=/2/json/#
+export MALLA_MQTT_TLS_ENABLED=true
+export MALLA_MQTT_TLS_CA_PATH=/etc/ssl/certs
+export MALLA_MQTT_CLIENT_ID=malla-map
+```
+
+The broker publishes JSON map reports under `msh/EU_433/Kazakhstan/2/json/#`, so the prefix/suffix split gives the exact filter that `malla-capture` subscribes to (`prefix + suffix`). TLS verification works with the system CA bundle because the host uses a public Let's Encrypt certificate; leave `MALLA_MQTT_TLS_INSECURE_SKIP_VERIFY=false` unless you are debugging a lab broker. See [`docs/mqtt_tls_setup.md`](docs/mqtt_tls_setup.md) for a full step-by-step checklist.
+
 **Start the capture tool:**
 ```bash
 uv run malla-capture

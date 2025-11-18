@@ -22,6 +22,7 @@ import logging
 import os
 import socket
 import sqlite3
+import ssl
 import threading
 import time
 from typing import Any
@@ -56,6 +57,11 @@ MQTT_USERNAME: str | None = _cfg.mqtt_username
 MQTT_PASSWORD: str | None = _cfg.mqtt_password
 MQTT_TOPIC_PREFIX: str = _cfg.mqtt_topic_prefix
 MQTT_TOPIC_SUFFIX: str = _cfg.mqtt_topic_suffix
+MQTT_TLS_ENABLED: bool = _cfg.mqtt_tls_enabled
+MQTT_TLS_INSECURE_SKIP_VERIFY: bool = _cfg.mqtt_tls_insecure_skip_verify
+MQTT_TLS_CA_PATH: str | None = _cfg.mqtt_tls_ca_path
+MQTT_TLS_CA_CERTS: str | None = _cfg.mqtt_tls_ca_certs
+MQTT_CLIENT_ID: str | None = _cfg.mqtt_client_id
 
 # Database file path
 DATABASE_FILE: str = _cfg.database_file
@@ -1277,10 +1283,28 @@ def main() -> None:
     load_node_cache()
 
     # Initialize MQTT Client
-    mqtt_client = mqtt.Client(CallbackAPIVersion.VERSION2)
+    client_kwargs: dict[str, Any] = {"callback_api_version": CallbackAPIVersion.VERSION2}
+    if MQTT_CLIENT_ID:
+        client_kwargs["client_id"] = MQTT_CLIENT_ID
+    mqtt_client = mqtt.Client(**client_kwargs)
 
     if MQTT_USERNAME:
         mqtt_client.username_pw_set(MQTT_USERNAME, MQTT_PASSWORD)
+
+    if MQTT_TLS_ENABLED:
+        tls_kwargs: dict[str, Any] = {"tls_version": ssl.PROTOCOL_TLS_CLIENT}
+        if MQTT_TLS_CA_CERTS:
+            tls_kwargs["ca_certs"] = MQTT_TLS_CA_CERTS
+        if MQTT_TLS_CA_PATH:
+            tls_kwargs["capath"] = MQTT_TLS_CA_PATH
+        mqtt_client.tls_set(**tls_kwargs)
+        mqtt_client.tls_insecure_set(MQTT_TLS_INSECURE_SKIP_VERIFY)
+        logging.info(
+            "Configured MQTT TLS (ca_certs=%s, ca_path=%s, insecure=%s)",
+            MQTT_TLS_CA_CERTS or "system default",
+            MQTT_TLS_CA_PATH or "system default",
+            MQTT_TLS_INSECURE_SKIP_VERIFY,
+        )
 
     mqtt_client.on_connect = on_connect
     mqtt_client.on_message = on_message

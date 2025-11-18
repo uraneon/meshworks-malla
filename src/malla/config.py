@@ -42,6 +42,11 @@ class AppConfig:
     mqtt_password: str | None = None
     mqtt_topic_prefix: str = "msh"
     mqtt_topic_suffix: str = "/+/+/+/#"
+    mqtt_tls_enabled: bool = False
+    mqtt_tls_insecure_skip_verify: bool = False
+    mqtt_tls_ca_path: str | None = None
+    mqtt_tls_ca_certs: str | None = None
+    mqtt_client_id: str | None = None
 
     # Meshtastic channel default key (for optional packet decryption)
     default_channel_key: str = "1PG7OiApB1nwvP+rz05pAQ=="

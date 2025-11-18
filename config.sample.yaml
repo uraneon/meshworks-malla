@@ -40,6 +40,20 @@ debug: false
 # mqtt_password: ""  # optional
 # mqtt_topic_prefix: "msh"
 # mqtt_topic_suffix: "/+/+/+/#"
+# mqtt_tls_enabled: false
+# mqtt_tls_insecure_skip_verify: false
+# mqtt_tls_ca_path: "/etc/ssl/certs"  # optional override
+# mqtt_tls_ca_certs: "/path/to/custom-ca.pem"  # optional override
+# mqtt_client_id: "malla-capture"  # optional custom client identifier
+
+# Example – TLS-only Meshtastic broker:
+# mqtt_broker_address: "mqtt.meshtastic.kz"
+# mqtt_port: 8883
+# mqtt_topic_prefix: "msh/EU_433/Kazakhstan"
+# mqtt_topic_suffix: "/2/json/#"
+# mqtt_tls_enabled: true
+# mqtt_tls_ca_path: "/etc/ssl/certs"
+# mqtt_client_id: "malla-map"
 
 # Default channel key used for decrypting secondary channels (base64)
 # default_channel_key: "1PG7OiApB1nwvP+rz05pAQ=="

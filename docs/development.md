@@ -131,6 +131,11 @@ with the `MALLA_` prefix. The table lists the most relevant options:
 | `mqtt_password` | `""` | MQTT password | `MALLA_MQTT_PASSWORD` |
 | `mqtt_topic_prefix` | `"msh"` | Topic prefix | `MALLA_MQTT_TOPIC_PREFIX` |
 | `mqtt_topic_suffix` | `"/+/+/+/#"` | Topic suffix | `MALLA_MQTT_TOPIC_SUFFIX` |
+| `mqtt_tls_enabled` | `false` | Enable TLS for MQTT connections | `MALLA_MQTT_TLS_ENABLED` |
+| `mqtt_tls_insecure_skip_verify` | `false` | Skip TLS certificate verification (development only) | `MALLA_MQTT_TLS_INSECURE_SKIP_VERIFY` |
+| `mqtt_tls_ca_path` | `null` | Path to a CA directory (overrides system defaults) | `MALLA_MQTT_TLS_CA_PATH` |
+| `mqtt_tls_ca_certs` | `null` | Path to a CA bundle file (overrides system defaults) | `MALLA_MQTT_TLS_CA_CERTS` |
+| `mqtt_client_id` | `null` | Optional static MQTT client identifier | `MALLA_MQTT_CLIENT_ID` |
 | `default_channel_key` | `"1PG7OiApB1nwvP+rz05pAQ=="` | Default channel key (base64) | `MALLA_DEFAULT_CHANNEL_KEY` |
 
 Environment variables always override values read from the configuration file.
